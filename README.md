@@ -23,6 +23,7 @@ envs/medgemma.txt          Python requirements for the MedGemma environment
 ```
 python scripts/smoke_medgemma.py --image path/to/cxr.png --blank
 python scripts/smoke_medgemma.py --image path/to/cxr.png --all-findings
+python scripts/smoke_medgemma.py --image path/to/cxr.png --dtype float32   # on a CPU
 ```
 
 It prints the report, a per-finding table (normalised P(yes) per question form, answer

@@ -109,6 +109,8 @@ def main() -> None:
     ap.add_argument("--blank", action="store_true", help="also run a blank grey image of the same size")
     ap.add_argument("--greedy-tokens", type=int, default=8,
                     help="also decode this many greedy tokens per question as a check (0 = off)")
+    ap.add_argument("--dtype", default=None, choices=["bfloat16", "float16", "float32"],
+                    help="override the config dtype (float32 is usually fastest on CPU)")
     ap.add_argument("--out", type=Path, default=None, help="output JSON (default: outputs/smoke/...)")
     args = ap.parse_args()
 
@@ -121,7 +123,7 @@ def main() -> None:
 
     print(f"Loading {mcfg['hf_id']} ...")
     model = MedGemma(mcfg["hf_id"], revision=mcfg.get("revision"),
-                     dtype=getattr(torch, mcfg.get("dtype", "bfloat16")),
+                     dtype=getattr(torch, args.dtype or mcfg.get("dtype", "bfloat16")),
                      system_prompt=mcfg.get("system_prompt"))
     print(f"Loaded revision {model.revision} on {model.model.device}; "
           f"yes ids {model.yes_ids}, no ids {model.no_ids}, skipped variants {model.skipped_variants}")
