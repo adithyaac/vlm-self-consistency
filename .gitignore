@@ -4,6 +4,7 @@ __pycache__/
 venv/
 outputs/
 data/raw/
+data/openi/
 # Patient images and dataset files never go in git.
 *.png
 *.jpg

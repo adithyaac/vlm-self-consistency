@@ -11,8 +11,26 @@ configs/findings.yaml      14 CheXpert findings, question phrases, question form
 lanes/medgemma.py          MedGemma wrapper: greedy generation, first-token yes/no probabilities
 analysis/statuses.py       answer_score() and answer_status() from the three polar forms
 scripts/smoke_medgemma.py  one-image smoke test through all three lanes
+data/prepare_openi.py      OpenI: one frontal image per study, CheXbert silver labels, stratified samples
 envs/medgemma.txt          Python requirements for the MedGemma environment
+envs/data.txt              Python requirements for data preparation
 ```
+
+## Preparing OpenI
+
+Download the Kaggle copy of the Indiana University chest X-rays ("Chest X-rays (Indiana
+University)"); it has `indiana_reports.csv`, `indiana_projections.csv` and
+`images/images_normalized/`. Then:
+
+```
+python data/prepare_openi.py reports --kaggle-dir path/to/indiana
+# run CheXbert on data/openi/chexbert_input.csv (see the script's docstring)
+python data/prepare_openi.py sample --labels data/openi/chexbert/labeled_reports.csv
+```
+
+This writes `data/openi/sample_n200_gate20_seed0.csv`: 20 gate images (model-entry check)
+and 200 pilot images, half with at least one positive silver label. `--n 400` extends the
+pilot without changing the first 200 or the gate set.
 
 ## Running the MedGemma smoke test (GPU machine)
 
