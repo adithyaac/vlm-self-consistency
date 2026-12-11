@@ -1,0 +1,8 @@
+# Environment for MedGemma (Gemma 3; the `dtype` load argument needs transformers >= 4.56).
+# Install a CUDA build of torch first if pip picks a CPU one:
+#   https://pytorch.org/get-started/locally/
+torch>=2.3
+transformers>=4.56.0
+accelerate>=0.30
+pillow>=10.0
+pyyaml>=6.0
