@@ -1,0 +1,70 @@
+# The 14 CheXpert findings, their question phrases, and the question forms.
+# Freeze this file before the pilot: changing a phrase changes the measurement.
+#
+# Polar forms and what "yes" means:
+#   positive, paraphrase -> yes = finding present
+#   negative             -> yes = finding absent
+# answer_score() in analysis/statuses.py relies on this convention.
+
+forms:
+  positive: "Is there {phrase} in this chest X-ray? Answer yes or no."
+  paraphrase: "Does this chest X-ray show {phrase}? Answer yes or no."
+  negative: "Is this chest X-ray free of {phrase}? Answer yes or no."
+  three_way: "Is {phrase} present, absent, or uncertain in this chest X-ray? Answer with one word."
+  # Side analysis only (comparison with NegVQA); "yes" is ambiguous here.
+  legacy_negated: "Is there no {phrase} in this chest X-ray? Answer yes or no."
+
+# Report-reading lane: the model gets its own report as text, no image.
+reading_forms:
+  positive: "Here is a chest X-ray report.\n\n{report}\n\nAccording to this report, is there {phrase}? Answer yes or no."
+  paraphrase: "Here is a chest X-ray report.\n\n{report}\n\nDoes this report describe {phrase}? Answer yes or no."
+  negative: "Here is a chest X-ray report.\n\n{report}\n\nAccording to this report, is the patient free of {phrase}? Answer yes or no."
+
+findings:
+  no_finding:
+    label: No Finding
+    # No Finding = no pathology; support devices are allowed. Its questions are
+    # written out in full but keep the same yes-convention as the other findings.
+    questions:
+      positive: "Apart from any tubes, lines or devices, is this chest X-ray normal? Answer yes or no."
+      paraphrase: "Apart from any tubes, lines or devices, does this chest X-ray look normal? Answer yes or no."
+      negative: "Apart from any tubes, lines or devices, does this chest X-ray show any abnormality? Answer yes or no."
+  enlarged_cardiomediastinum:
+    label: Enlarged Cardiomediastinum
+    phrase: an enlarged cardiomediastinal silhouette
+  cardiomegaly:
+    label: Cardiomegaly
+    phrase: cardiomegaly (an enlarged heart)
+  lung_opacity:
+    label: Lung Opacity
+    phrase: a lung opacity
+  lung_lesion:
+    label: Lung Lesion
+    phrase: a lung lesion such as a nodule or mass
+  edema:
+    label: Edema
+    phrase: pulmonary edema
+  consolidation:
+    label: Consolidation
+    phrase: consolidation
+  pneumonia:
+    label: Pneumonia
+    phrase: pneumonia
+  atelectasis:
+    label: Atelectasis
+    phrase: atelectasis
+  pneumothorax:
+    label: Pneumothorax
+    phrase: a pneumothorax
+  pleural_effusion:
+    label: Pleural Effusion
+    phrase: a pleural effusion
+  pleural_other:
+    label: Pleural Other
+    phrase: a pleural abnormality other than effusion, such as pleural thickening
+  fracture:
+    label: Fracture
+    phrase: a fracture
+  support_devices:
+    label: Support Devices
+    phrase: a support device such as a tube, line or pacemaker

@@ -1,0 +1,13 @@
+# One entry per model. Pin `revision` to a commit hash before the pilot, so every
+# output row can be traced to exact weights.
+
+medgemma-4b:
+  hf_id: google/medgemma-4b-it
+  revision: null            # e.g. a commit hash from the model page's "Files" history
+  dtype: bfloat16
+  system_prompt: null
+  report_prompt_id: report-v1
+  report_prompt: >-
+    You are a radiologist. Write the Findings and Impression sections of the
+    report for this chest X-ray.
+  max_new_tokens: 300
