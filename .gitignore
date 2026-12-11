@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+outputs/
+data/raw/
+# Patient images and dataset files never go in git.
+*.png
+*.jpg
+*.jpeg
+*.dcm
