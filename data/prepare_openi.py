@@ -36,8 +36,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "data" / "openi"
+sys.path.insert(0, str(ROOT))
 
-SILVER_CODES = {1.0: "present", 0.0: "absent", -1.0: "uncertain"}  # blank = not_mentioned
+from analysis.statuses import chexbert_status  # noqa: E402
 
 
 def require_columns(df: pd.DataFrame, cols: list[str], name: str) -> None:
@@ -117,8 +118,7 @@ def attach_silver(reports: pd.DataFrame, labels: pd.DataFrame, findings_cfg: dic
         label = f["label"]
         if label not in labels.columns:
             sys.exit(f"CheXbert output has no column '{label}'; found {list(labels.columns)}")
-        codes = pd.to_numeric(labels[label], errors="coerce")
-        df[f"silver_{key}"] = codes.map(SILVER_CODES).fillna("not_mentioned").values
+        df[f"silver_{key}"] = labels[label].map(chexbert_status).values
     return df
 
 
